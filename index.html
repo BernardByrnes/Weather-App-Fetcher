@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Current Weather App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Weather Fetcher</h1>
+
+      <!-- Input form -->
+      <div class="input-section">
+        <input
+          id="cityInput"
+          type="text"
+          placeholder="Enter city name (e.g., Berlin)"
+        />
+        <button id="getWeatherBtn">Get Weather</button>
+      </div>
+
+      <!-- Loading indicator -->
+      <div id="loading" class="hidden">Loading...</div>
+
+      <!-- Error message -->
+      <div id="error" class="hidden"></div>
+
+      <!-- Weather display -->
+      <div id="weatherDisplay" class="hidden">
+        <h2 id="cityName"></h2>
+        <p id="currentTemp"></p>
+        <div id="currentCondition">
+          <span id="conditionText"></span>
+          <img
+            id="conditionIcon"
+            src=""
+            alt="Weather icon"
+            width="64"
+            height="64"
+          />
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
