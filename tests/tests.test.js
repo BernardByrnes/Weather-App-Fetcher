@@ -20,7 +20,7 @@ document.body.innerHTML = `
 `;
 
 // Import the constants and functions from script.js
-const scriptContent = require('../script.js');
+import '../script.js';
 
 describe('Weather App Tests', () => {
   beforeEach(() => {
