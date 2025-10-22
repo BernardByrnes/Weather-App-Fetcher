@@ -1,0 +1,32 @@
+name: Deploy Simple App
+
+# When should this workflow run?
+on:
+  push:
+    branches:
+      - main  # Runs whenever you push to main branch
+
+jobs:
+  # Job 1: Check the code quality
+  lint-and-test:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Install dependencies
+        run: npm install
+      
+      - name: Check code with ESLint
+        run: npm run lint
+        continue-on-error: true  # Won't fail the whole workflow if linting has warnings
+      
+      - name: Run tests (if you have any)
+        run: npm test
+        continue-on-error: true  # Optional: continues even if tests fail
